@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бронирование - Праздник в каждый дом</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="container nav-wrapper">
+        <div class="logo">🎉 Праздник <span>в каждый дом</span></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">На главную</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<div class="container" style="padding-top: 40px; padding-bottom: 60px;">
+    <a href="seat.html" style="color: #666; text-decoration: none; display: inline-block; margin-bottom: 20px;">← Назад к выбору зоны</a>
+    <h1 style="text-align: center; margin-bottom: 40px; color: var(--dark);">Оформление бронирования</h1>
+    
+    <form class="booking-form fade-in">
+        <div class="section-label">Данные о заказе</div>
+        <div class="info-grid">
+            <div class="info-item">
+                <label>Регион</label>
+                <div>Алтайский край</div>
+            </div>
+            <div class="info-item">
+                <label>Адрес локации</label>
+                <div>с. Озеро-Красилово, ул. Пушкина д. 1</div>
+            </div>
+            <div class="info-item">
+                <label>Дата мероприятия</label>
+                <div>15 июля 2023</div>
+            </div>
+            <div class="info-item">
+                <label>Количество человек</label>
+                <div>20 чел.</div>
+            </div>
+            <div class="info-item" style="grid-column: 1 / -1;">
+                <label>Стоимость аренды зоны</label>
+                <div style="color: var(--primary); font-size: 20px;">5 000 ₽</div>
+            </div>
+        </div>
+        
+        <div class="section-label">Выбор дополнительных услуг</div>
+        <div class="services">
+            <label class="service-item">
+                <input type="checkbox" data-price="3000">
+                <span class="service-name">🍽️ Организация питания</span>
+                <span class="service-price">+3 000 ₽</span>
+            </label>
+            <label class="service-item">
+                <input type="checkbox" data-price="5000">
+                <span class="service-name">🎭 Услуги аниматоров</span>
+                <span class="service-price">+5 000 ₽</span>
+            </label>
+            <label class="service-item">
+                <input type="checkbox" data-price="4000">
+                <span class="service-name">🎤 Услуги ведущего</span>
+                <span class="service-price">+4 000 ₽</span>
+            </label>
+            <label class="service-item">
+                <input type="checkbox" data-price="1500">
+                <span class="service-name">🚕 Услуги детского такси</span>
+                <span class="service-price">+1 500 ₽</span>
+            </label>
+        </div>
+        
+        <div class="section-label">Контактные данные</div>
+        <div class="form-group">
+            <label>Email заказчика</label>
+            <input type="email" placeholder="example@mail.ru" required>
+        </div>
+        <div class="form-group">
+            <label>Дополнительный комментарий к заказу</label>
+            <textarea placeholder="Особые пожелания, аллергии, предпочтения по аниматорам..."></textarea>
+        </div>
+        
+        <div class="total-block">
+            <div class="total-label">Итоговая стоимость</div>
+            <div class="total-price" id="final-price">5 000 ₽</div>
+            <button type="submit" class="btn-submit">Оформить бронирование</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    const basePrice = 5000;
+    const checkboxes = document.querySelectorAll('.service-item input');
+    const totalEl = document.getElementById('final-price');
+    
+    checkboxes.forEach(cb => {
+        cb.addEventListener('change', () => {
+            let extra = 0;
+            checkboxes.forEach(c => { if(c.checked) extra += parseInt(c.dataset.price); });
+            totalEl.textContent = (basePrice + extra).toLocaleString() + ' ₽';
+        });
+    });
+</script>
+
+</body>
+</html>

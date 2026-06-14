@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выбор зоны - Праздник в каждый дом</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="container nav-wrapper">
+        <div class="logo">🎉 Праздник <span>в каждый дом</span></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">На главную</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<div class="container" style="padding-top: 40px; padding-bottom: 60px;">
+    <a href="search.html" style="color: #666; text-decoration: none; display: inline-block; margin-bottom: 20px;">← Вернуться к поиску</a>
+    <h1>Туристическая база «Озеро Красилово»</h1>
+    <p style="color: #666; margin-bottom: 40px;">Выберите свободную зону для вашего праздника</p>
+    
+    <div class="layout-wrapper">
+        <div class="map-area">
+            <h3>Схема территории</h3>
+            <div class="zone-grid">
+                <div class="zone free" onclick="selectZone(this, 'Шатёр', 5000)">
+                    <div class="zone-name">Шатёр</div>
+                    <div class="zone-cap">до 50 чел</div>
+                    <div class="zone-price">5000 ₽/сут</div>
+                </div>
+                <div class="zone busy">
+                    <div class="zone-name">Шатёр №2</div>
+                    <div class="zone-cap">Занято</div>
+                </div>
+                <div class="zone free" onclick="selectZone(this, 'Летний домик', 5000)">
+                    <div class="zone-name">Летний домик</div>
+                    <div class="zone-cap">до 10 чел</div>
+                    <div class="zone-price">5000 ₽/сут</div>
+                </div>
+                <div class="zone free" onclick="selectZone(this, 'Беседка', 2000)">
+                    <div class="zone-name">Беседка</div>
+                    <div class="zone-cap">до 15 чел</div>
+                    <div class="zone-price">2000 ₽/сут</div>
+                </div>
+                <div class="zone free" onclick="selectZone(this, 'Игровая комната', 300)">
+                    <div class="zone-name">Игровая комната</div>
+                    <div class="zone-cap">до 10 чел</div>
+                    <div class="zone-price">300 ₽/час</div>
+                </div>
+                <div class="zone free" onclick="selectZone(this, 'Спортивная площадка', 200)">
+                    <div class="zone-name">Спорт. площадка</div>
+                    <div class="zone-cap">до 15 чел</div>
+                    <div class="zone-price">200 ₽/час</div>
+                </div>
+            </div>
+            
+            <div class="legend">
+                <div class="legend-item"><div class="dot" style="background: var(--free)"></div> Свободно</div>
+                <div class="legend-item"><div class="dot" style="background: var(--selected)"></div> Выбрано</div>
+                <div class="legend-item"><div class="dot" style="background: var(--busy)"></div> Занято</div>
+            </div>
+        </div>
+        
+        <div class="sidebar">
+            <div class="summary-card">
+                <div class="summary-title">Ваш выбор</div>
+                <div id="selection-info" style="color: #999; text-align: center; padding: 20px 0;">
+                    Выберите зону на схеме
+                </div>
+                
+                <div id="order-details" style="display: none;">
+                    <div class="summary-row">
+                        <span>Локация:</span>
+                        <strong>Озеро Красилово</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Зона:</span>
+                        <strong id="sel-zone-name">-</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Дата:</span>
+                        <strong>15.07.2023</strong>
+                    </div>
+                    <div class="summary-total">
+                        <span>Итого:</span>
+                        <span id="sel-price">0 ₽</span>
+                    </div>
+                    <a href="booking.html"><button class="btn-book" id="book-btn" disabled>Перейти к бронированию</button></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function selectZone(el, name, price) {
+        document.querySelectorAll('.zone').forEach(z => z.classList.remove('selected'));
+        el.classList.add('selected');
+        
+        document.getElementById('selection-info').style.display = 'none';
+        document.getElementById('order-details').style.display = 'block';
+        document.getElementById('sel-zone-name').textContent = name;
+        document.getElementById('sel-price').textContent = price.toLocaleString() + ' ₽';
+        document.getElementById('book-btn').disabled = false;
+    }
+</script>
+
+</body>
+</html>

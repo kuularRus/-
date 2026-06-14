@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Праздник в каждый дом - Организация детских праздников</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="container nav-wrapper">
+        <div class="logo">🎉 Праздник <span>в каждый дом</span></div>
+        <nav>
+            <ul>
+                <li><a href="#promotions">Акции</a></li>
+                <li><a href="search.html">Наши локации</a></li>
+                <li><a href="#search">Поиск</a></li>
+                <li><a href="booking.html">Управление бронированием</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container hero-content fade-in">
+        <h1>Подарим волшебство для Ваших детей!</h1>
+        <p>Сделаем праздничные дни по-настоящему незабываемыми для детей и их родителей</p>
+    </div>
+</section>
+
+<div class="container" id="search">
+    <form class="search-form fade-in" action="search.html">
+        <div class="form-group">
+            <label>Выбор региона</label>
+            <select name="region" required>
+                <option value="altai">Алтайский край</option>
+                <option value="krasnoyarsk">Красноярский край</option>
+                <option value="tyva">Республика Тыва</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Дата мероприятия</label>
+            <input type="date" name="date" required>
+        </div>
+        <div class="form-group">
+            <label>Количество участников (до 50)</label>
+            <input type="number" name="guests" min="1" max="50" placeholder="Взрослые и дети" required>
+        </div>
+        <button type="submit" class="btn-search">Поиск</button>
+    </form>
+</div>
+
+<section class="about container fade-in">
+    <h2>Наша цель</h2>
+    <p class="mission">Сделать праздничные дни незабываемыми для детей и их родителей. Мы ценим ваше время и берем на себя все хлопоты по организации, чтобы вы могли наслаждаться моментом.</p>
+</section>
+
+<section class="promotions" id="promotions">
+    <div class="container">
+        <h2 class="section-title">Наши акции</h2>
+        <div class="promo-grid">
+            <!-- Акция 1 -->
+            <div class="promo-card fade-in">
+                <img src="1.jpeg" alt="Карапуз">
+                <div class="promo-content">
+                    <h3>Карапуз</h3>
+                    <p>Аниматор (любой персонаж), торжественное поздравление, тематическая программа и музыкальное сопровождение. 1 час, до 10 детей.</p>
+                    <a href="#" class="btn-promo">Подробнее</a>
+                </div>
+            </div>
+            <!-- Акция 2 -->
+            <div class="promo-card fade-in">
+                <img src="7.jpg" alt="Фонтан счастья">
+                <div class="promo-content">
+                    <h3>Фонтан счастья</h3>
+                    <p>Аниматор, торжественное поздравление, тысяча мыльных пузырей, тематическая программа и музыкальное сопровождение. 1 час, до 10 детей.</p>
+                    <a href="#" class="btn-promo">Подробнее</a>
+                </div>
+            </div>
+            <!-- Акция 3 -->
+            <div class="promo-card fade-in">
+                <img src="31.jpg" alt="Удачный пакет">
+                <div class="promo-content">
+                    <h3>Готовый пакет «Удачный»</h3>
+                    <p>1,5 часа театрализованного действия, аквагрим, фигурки из шаров, мини-квест с поиском подарка и шар-сюрприз. До 10 детей.</p>
+                    <a href="#" class="btn-promo">Подробнее</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="reviews container">
+    <h2 class="section-title">Отзывы клиентов</h2>
+    <div class="review-slider">
+        <div class="review-card">
+            <p class="review-text">"Долго выбирала между программами трансформеров между разными агентствами. Сначала цена отпугнула, но менеджер рассказал отличия. Результат превзошел ожидания. Ни капли не пожалела!"</p>
+            <div class="review-author">Александра</div>
+            <div class="review-date">23 августа 2021 год</div>
+        </div>
+        <div class="review-card">
+            <p class="review-text">"Хочу выразить благодарность. Ребята молодцы, все организовано от и до. Всегда на связи, ни одно сообщение не осталось без внимания. Аниматоры зажигалки!"</p>
+            <div class="review-author">Елена</div>
+            <div class="review-date">23 декабря 2020 год</div>
+        </div>
+        <div class="review-card">
+            <p class="review-text">"От имени всех родителей и выпускников детского сада хочу поблагодарить за хорошую организацию. Работа коллектива четкая и слаженная! Программа получилась настолько увлекательной, что за столом посидеть было некогда."</p>
+            <div class="review-author">Диана Таргарян</div>
+            <div class="review-date">11 июля 2019 год</div>
+        </div>
+        <div class="review-card">
+            <p class="review-text">"Правда очень хороший праздник, организация удалась, цены и ассортимент очень радуют!"</p>
+            <div class="review-author">Аноним</div>
+            <div class="review-date">Отзыв клиента</div>
+        </div>
+    </div>
+</section>
+
+<section class="subscribe">
+    <div class="container">
+        <h2>Подпишитесь на закрытые акции</h2>
+        <p>Получайте лучшие предложения первыми</p>
+        <form class="sub-form">
+            <input type="email" placeholder="Ваш Email" required>
+            <button type="submit" class="btn-sub">Подписаться</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <div class="container footer-content">
+        <div class="footer-phone">8 (800) 222-35-35</div>
+        <div class="footer-links">
+            <a href="index.html">Главная</a>
+            <a href="search.html">Локации</a>
+            <a href="#promotions">Акции</a>
+            <a href="booking.html">Бронирование</a>
+        </div>
+        <div>© 2026 Праздник в каждый дом</div>
+    </div>
+</footer>
+
+</body>
+</html>
